@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Vulture Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.png" alt="Vulture Games" class="logo img">
+                <span>Tienda digital de videojuegos</span>
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="#">Tienda</a>
+            <a href="#">Ofertas</a>
+            <a href="contact.html">Contacto</a>
+            <a class="cart" href="#" id="cart-link">Carrito (0)</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-form">
+            <h2>Contáctanos</h2>
+            <form id="contactForm">
+                <label for="name">Nombre</label>
+                <input id="name" name="name" type="text" required>
+
+                <label for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" required>
+
+                <label for="message">Mensaje</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+
+                <button type="submit">Enviar</button>
+                <div id="form-message" class="form-message" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Vulture Games - Tienda digital de videojuegos</p>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+        const form = document.getElementById('contactForm');
+        const msg = document.getElementById('form-message');
+        form.addEventListener('submit', (e)=>{
+            e.preventDefault();
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const message = form.message.value.trim();
+            if(!name || !email || !message){ msg.textContent = 'Completa todos los campos.'; return; }
+            // simple email check
+            const re = /\S+@\S+\.\S+/;
+            if(!re.test(email)){ msg.textContent = 'Correo no válido.'; return; }
+            // save to localStorage (simulado)
+            const contacts = JSON.parse(localStorage.getItem('contacts')||'[]');
+            contacts.push({name,email,message,date:new Date().toISOString()});
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+            msg.textContent = 'Mensaje enviado. Gracias!';
+            form.reset();
+        });
+    });
+    </script>
+</body>
+</html>

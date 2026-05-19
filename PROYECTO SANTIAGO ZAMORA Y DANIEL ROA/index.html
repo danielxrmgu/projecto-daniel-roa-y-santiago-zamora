@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulture Games - Tienda Digital</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="#">
+                <img src="logo.png" alt="Vulture Games" class="logo img">
+                <span>Tienda digital de videojuegos</span>
+            </a>
+        </div>
+        <nav>
+            <a href="#" id="home-link">Inicio</a>
+            <a href="#" id="offers-link">Ofertas</a>
+            <a href="contact.html">Contacto</a>
+            <a class="cart" href="#" id="cart-link">Carrito (0)</a>
+        </nav>
+    </header>
+
+    <section class="consolas">
+        <h2>Elige la consola donde quieres comprar</h2>
+        <div class="console-options">
+            <button data-console="playstation">PlayStation</button>
+            <button data-console="xbox">Xbox</button>
+            <button data-console="switch">Nintendo Switch</button>
+            <button data-console="pc">PC</button>
+            <button data-console="mobile">Mobile</button>
+            <button data-console="wiiu">Wii U</button>
+        </div>
+        <div class="console-notice">Selecciona una consola para ver los juegos disponibles en esa plataforma.</div>
+    </section>
+
+    <!-- Modal del carrito -->
+    <div id="cart-modal" class="cart-modal hidden" role="dialog" aria-hidden="true">
+        <div class="cart-modal-content">
+            <button class="close-cart" aria-label="Cerrar carrito">&times;</button>
+            <h3>Carrito</h3>
+            <ul class="cart-items"></ul>
+            <div class="cart-total">Total: $0.00</div>
+            <div class="cart-actions">
+                <button class="clear-cart">Vaciar carrito</button>
+                <button class="checkout">Pagar</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Compra los mejores videojuegos digitales</h2>
+            <p>Descubre ofertas, lanzamientos y títulos exclusivos para PC y consolas.</p>
+            <div id="console-banner" class="console-banner">Consola seleccionada: <span id="selected-console-name">Todas</span></div>
+        </div>
+    </section>
+
+    <section class="buscador">
+        <input id="search-input" type="search" placeholder="Buscar juego, plataforma o género">
+        <button id="search-btn">Buscar</button>
+        <div id="search-message" class="search-message" aria-live="polite"></div>
+    </section>
+
+    <section class="juegos">
+        <article class="card" data-consoles="pc,playstation,xbox,switch,mobile">
+            <img class="card-cover" src="covers/minecraft.png" alt="Portada Minecraft">
+            <h3>Minecraft</h3>
+            <p>Juego de construcción y supervivencia en un mundo abierto hecho de bloques.</p>
+            <p class="price">$29.99</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox, Nintendo Switch, Mobile</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc">
+            <img class="card-cover" src="covers/project-zomboid.png" alt="Portada Project Zomboid">
+            <h3>Project Zomboid</h3>
+            <p>Juego de supervivencia zombie con crafteo y gestión de recursos.</p>
+            <p class="price">$12.99</p>
+            <p class="platforms">Disponible en: PC</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card offer" data-consoles="pc,playstation,xbox">
+            <img class="card-cover" src="covers/grand-theft-auto-v.png" alt="Portada GTA V">
+            <div class="card-header">
+                <h3>Grand Theft Auto V</h3>
+                <span class="badge">Oferta</span>
+            </div>
+            <p>Juego de mundo abierto centrado en crimen, acción y exploración.</p>
+            <p class="price">$24.99</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc,playstation,xbox,switch,mobile">
+            <img class="card-cover" src="covers/fortnite.png" alt="Portada Fortnite">
+            <h3>Fortnite</h3>
+            <p>Battle royale multijugador con construcción y eventos en vivo.</p>
+            <p class="price">$0.00</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox, Nintendo Switch, Mobile</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc,playstation,xbox,switch">
+            <img class="card-cover" src="covers/ea-sports-fc-25.png" alt="Portada EA Sports FC 25">
+            <h3>EA Sports FC 25</h3>
+            <p>Simulador de fútbol con equipos y ligas oficiales.</p>
+            <p class="price">$59.99</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox, Nintendo Switch</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc,playstation,xbox">
+            <img class="card-cover" src="covers/call-of-duty-warzone.png" alt="Portada Call of Duty Warzone">
+            <h3>Call of Duty: Warzone</h3>
+            <p>Shooter competitivo tipo battle royale con armas modernas.</p>
+            <p class="price">$0.00</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="switch,wiiu">
+            <img class="card-cover" src="covers/zelda-breath-of-the-wild.png" alt="Portada Zelda Breath of the Wild">
+            <h3>The Legend of Zelda: Breath of the Wild</h3>
+            <p>Aventura de exploración y combate en un enorme mundo abierto.</p>
+            <p class="price">$54.99</p>
+            <p class="platforms">Disponible en: Nintendo Switch, Wii U</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="playstation">
+            <img class="card-cover" src="covers/god-of-war-ragnarok.png" alt="Portada God of War Ragnarök">
+            <h3>God of War Ragnarök</h3>
+            <p>Historia épica basada en la mitología nórdica con combates intensos.</p>
+            <p class="price">$69.99</p>
+            <p class="platforms">Disponible en: PlayStation</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc,playstation,xbox">
+            <img class="card-cover" src="covers/red-dead-redemption-2.png" alt="Portada Red Dead Redemption 2">
+            <h3>Red Dead Redemption 2</h3>
+            <p>Juego de mundo abierto ambientado en el viejo oeste.</p>
+            <p class="price">$39.99</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc,playstation,xbox">
+            <img class="card-cover" src="covers/valorant.png" alt="Portada Valorant">
+            <h3>Valorant</h3>
+            <p>Shooter táctico competitivo basado en agentes con habilidades.</p>
+            <p class="price">$0.00</p>
+            <p class="platforms">Disponible en: PC, Xbox, PlayStation</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card offer" data-consoles="pc,playstation,xbox">
+            <img class="card-cover" src="covers/cyberpunk-2077.png" alt="Portada Cyberpunk 2077">
+            <div class="card-header">
+                <h3>Cyberpunk 2077</h3>
+                <span class="badge">Oferta</span>
+            </div>
+            <p>RPG de acción en una ciudad futurista llena de tecnología y crimen.</p>
+            <p class="price">$49.99</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="switch">
+            <img class="card-cover" src="covers/mario-kart-8-deluxe.png" alt="Portada Mario Kart 8 Deluxe">
+            <h3>Mario Kart 8 Deluxe</h3>
+            <p>Juego de carreras arcade con personajes de Nintendo.</p>
+            <p class="price">$59.99</p>
+            <p class="platforms">Disponible en: Nintendo Switch</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc">
+            <img class="card-cover" src="covers/league-of-legends.png" alt="Portada League of Legends">
+            <h3>League of Legends</h3>
+            <p>Juego competitivo de estrategia por equipos en línea.</p>
+            <p class="price">$0.00</p>
+            <p class="platforms">Disponible en: PC</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc,playstation,xbox">
+            <img class="card-cover" src="covers/resident-evil-4.png" alt="Portada Resident Evil 4">
+            <h3>Resident Evil 4</h3>
+            <p>Survival horror con acción y ambientación terrorífica.</p>
+            <p class="price">$39.99</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc,playstation,xbox">
+            <img class="card-cover" src="covers/elden-ring.png" alt="Portada Elden Ring">
+            <h3>Elden Ring</h3>
+            <p>RPG de mundo abierto con dificultad desafiante y fantasía oscura.</p>
+            <p class="price">$59.99</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox</p>
+            <button>Agregar al carrito</button>
+        </article>
+
+        <article class="card" data-consoles="pc,playstation,xbox,switch,mobile">
+            <img class="card-cover" src="covers/among-us.png" alt="Portada Among Us">
+            <h3>Among Us</h3>
+            <p>Juego de deducción social donde debes descubrir al impostor.</p>
+            <p class="price">$4.99</p>
+            <p class="platforms">Disponible en: PC, PlayStation, Xbox, Nintendo Switch, Mobile</p>
+            <button>Agregar al carrito</button>
+        </article>
+    </section>
+
+    <footer>
+        <p>© 2026 Vulture Games - Tienda digital de videojuegos</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#151515"/>
+      <stop offset="100%" stop-color="#252a2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="260" rx="24" fill="url(#bg)"/>
+  <text x="50%" y="45%" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">Call of Duty</text>
+  <text x="50%" y="60%" text-anchor="middle" fill="#ddd" font-family="Arial, Helvetica, sans-serif" font-size="18">Warzone</text>
+  <text x="50%" y="78%" text-anchor="middle" fill="#aaa" font-family="Arial, Helvetica, sans-serif" font-size="14">Battle royale moderno</text>
+</svg>

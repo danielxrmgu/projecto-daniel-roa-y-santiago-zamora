@@ -1,0 +1,260 @@
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background-color:#111;
+    color:white;
+}
+
+header{
+    background-color:#1f1f1f;
+    padding:30px 20px;
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Ajuste del tamaño del logo */
+.logo img{
+    width:180px;
+    height:auto;
+    display:block;
+}
+
+/* Logo responsivo para pantallas pequeñas */
+@media (max-width:480px){
+    .logo img{
+        width:100px;
+    }
+}
+
+/* Tagline centrada en la parte superior */
+.logo span{
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#9b59b6; /* morado mate */
+    font-size:40px;
+    font-weight:800;
+    letter-spacing:0.5px;
+    text-align:center;
+    width:100%;
+    pointer-events:none;
+}
+
+@media (max-width:480px){
+    .logo span{
+        font-size:16px;
+        top:6px;
+    }
+}
+
+@media (max-width:768px){
+    .logo span{
+        font-size:28px;
+        top:10px;
+    }
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:15px;
+}
+
+.hero,
+.banner{
+    text-align:center;
+    padding:100px 20px;
+    background:linear-gradient(to right, #4b0082, #000);
+}
+
+.hero h2,
+.banner h2{
+    font-size:50px;
+}
+
+.consolas{
+    padding:24px 20px;
+    text-align:center;
+    background:#181818;
+}
+
+.consolas h2{
+    margin-bottom:16px;
+    color:#f4f4f4;
+    font-size:28px;
+}
+
+.console-options{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:12px;
+}
+
+.console-options button{
+    padding:12px 18px;
+    border-radius:12px;
+    border:1px solid #444;
+    background:#1f1f1f;
+    color:#fff;
+    cursor:pointer;
+    min-width:130px;
+    transition:0.2s;
+}
+
+.console-options button:hover,
+.console-options button.active{
+    background:#9b59b6;
+    border-color:#9b59b6;
+}
+
+.console-notice{
+    color:#bbb;
+    font-size:14px;
+}
+
+.console-banner{
+    margin-top:18px;
+    padding:12px 18px;
+    border-radius:12px;
+    background:rgba(155,89,182,0.12);
+    color:#f1f1f1;
+    font-weight:700;
+    display:inline-block;
+}
+
+.juegos{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background-color:#222;
+    padding:0;
+    border-radius:15px;
+    width:250px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background-color:#333;
+}
+
+.card-cover{
+    width:100%;
+    display:block;
+    object-fit:cover;
+    height:140px;
+}
+
+.card h3,
+.card p{
+    padding:0 16px;
+}
+
+.card h3{
+    margin:14px 0 8px;
+}
+
+.card p{
+    margin:0 0 10px;
+}
+
+.platforms{
+    margin-top:0;
+    font-size:13px;
+    color:#bbb;
+}
+
+.platforms{
+    margin-top:10px;
+    font-size:13px;
+    color:#bbb;
+}
+
+.card-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.badge{
+    background:#9b59b6;
+    color:#fff;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+}
+
+.old-price{
+    color:#999;
+    text-decoration:line-through;
+    margin-right:8px;
+}
+
+/* Estilos del modal del carrito */
+.cart-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+}
+.cart-modal.hidden{display:none}
+.cart-modal-content{
+    background:#111;
+    color:#fff;
+    padding:20px;
+    border-radius:10px;
+    width:480px;
+    max-width:90%;
+    box-shadow:0 8px 24px rgba(0,0,0,0.6);
+}
+.cart-modal-content h3{
+    margin-top:0;
+}
+.close-cart{
+    background:transparent;
+    border:0;
+    color:#fff;
+    font-size:24px;
+    float:right;
+    cursor:pointer;
+}
+.cart-items{list-style:none;padding:0;margin:10px 0;max-height:240px;overflow:auto}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.cart-item .name{flex:1}
+.cart-item .price{margin-left:10px;width:80px;text-align:right}
+.cart-item .remove-item{margin-left:12px;background:#c0392b;border:0;color:#fff;padding:6px 8px;border-radius:6px;cursor:pointer}
+.cart-total{font-weight:700;margin-top:10px;text-align:right}
+.cart-actions{display:flex;justify-content:space-between;margin-top:12px}
+.cart-actions button{padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+.clear-cart{background:#7f8c8d;color:#fff}
+.checkout{background:#27ae60;color:#fff}
+
+/* Buscador */
+.buscador{display:flex;gap:8px;align-items:center;padding:18px;justify-content:center}
+.buscador input{padding:8px 12px;border-radius:8px;border:0;min-width:260px}
+.buscador button{padding:8px 14px;border-radius:8px;border:0;background:#6c5ce7;color:#fff;cursor:pointer}
+.search-message{color:#ddd;margin-left:12px;font-size:14px}
+
+/* Contact page form */
+.contact-form{max-width:720px;margin:40px auto;padding:20px;background:#161616;border-radius:12px}
+.contact-form label{display:block;margin:8px 0 6px;color:#ddd}
+.contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:0;background:#0f0f0f;color:#fff}
+.contact-form button{margin-top:12px;padding:10px 14px;border:0;border-radius:8px;background:#9b59b6;color:#fff;cursor:pointer}
+.form-message{margin-top:10px;color:#9b59b6}
